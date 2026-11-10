@@ -14,8 +14,8 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
 	int u = 0;
 
 	while (messageClair[u] != '\0' && u < MAX - 1) {
-		if (messageClair[u] == 0x20){
-			messageChif[u] = 0x20;
+		if (messageClair[u] == ' ') {
+			messageChif[u] = ' ';
 		}
 		else {
 			messageChif[u] = (messageClair[u] - 'a' + cle) % 26 + 'a';
@@ -28,12 +28,18 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
 
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {
-	// A completer
+	//	BOUCLE executer tant que la chaîne de caractère n'est pas fini
+	//		SCRUTER les lettres d'un chaîne de caractère
+	//		CONVERTIR la lettre scruté en nombre
+	//		APPLIQUER la clé a la chaîne de caractère
+	//		CONVERTIR les nouveaux nombres en caractère
+	//	RENVOYER la chaîne de caractère déchiffré
+
 	int u = 0;
 
 	while (messageChif[u] != '\0' && u < MAX - 1) {
-		if (messageChif[u] == 0x20) {
-			messageClair[u] = 0x20;
+		if (messageChif[u] == ' ') {
+			messageClair[u] = ' ';
 		}
 		else {
 			messageClair[u] = (messageChif[u] - 'a' - cle + 26) % 26 + 'a';
