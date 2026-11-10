@@ -24,6 +24,13 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {
 	// A completer
+	int u = 0;
+
+	while (messageChif[u] != '\0' && u < MAX - 1) {
+		messageClair[u] = (messageChif[u] - 'a' - cle +26) % 26 + 'a';
+		u++;
+	}
+	messageClair[u] = '\0';
 }
 
 void ForceBruteC(const char* const message)
