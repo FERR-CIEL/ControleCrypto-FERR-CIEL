@@ -23,26 +23,26 @@ int main()
 	string s1;	// variable pour demande chiffrage ou dechiffrage
 
 	// Menu
-	cout << "Voulez-vous chiffrer ou dechiffrer un mot ? (réponse attendu : chiffrer / dechiffrer)";
+	cout << "Voulez-vous chiffrer ou dechiffrer un mot ? (reponse attendu : chiffrer / dechiffrer)  :";
 	cin >> s1;
 
 	if (s1 == "chiffrer") {
-		cout << "Entrez la clé de chiffrement que vous voulez utiliser (entre 0 et 25):";
+		cout << "Entrez la cle de chiffrement que vous voulez utiliser (entre 0 et 25):";
 		cin >> cle;
 		cout << "Entrez le mot que vous voulez chiffrer :";
 		cin >> mesClairC;
 		ChiffreCesarC(mesClairC, mesChifC, cle);
-		cout << ChiffreCesarC << endl;
+		cout << mesChifC << endl;
 
 	}
 		
 	else if (s1 == "dechiffrer"){
-			cout << "Entrez la clé de dechiffrement que vous voulez utiliser (entre 0 et 25):";
+			cout << "Entrez la cle de dechiffrement que vous voulez utiliser (entre 0 et 25):";
 			cin >> cle;
 			cout << "Entrez le mot que vous voulez dechiffrer :";
 			cin >> mesChifC;
 			DechiffreCesarC(mesChifC, mesClairC, cle);
-			cout << DechiffreCesarC << endl;
+			cout << mesClairC << endl;
 	}
 	else {
 		cout << "Erreur, relancez le programme" << endl;

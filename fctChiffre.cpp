@@ -5,15 +5,17 @@ using namespace std;
 
 void ChiffreCesarC(const char* const messageClair, char* const messageChif, const int cle)
 {
-	// A completer
-	
-
+	//	BOUCLE executer tant que la chaîne de caractère n'est pas fini
+	//		SCRUTER les lettres d'un chaîne de caractère
+	//		CONVERTIR la lettre scruté en nombre
+	//		APPLIQUER la clé a la chaîne de caractère
+	//		CONVERTIR les nouveaux nombres en caractère
+	//	RENVOYER la chaîne de caractère chiffré
 }
 
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {
 	// A completer
-
 }
 
 void ForceBruteC(const char* const message)
