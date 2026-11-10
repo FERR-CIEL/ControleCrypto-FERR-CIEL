@@ -14,7 +14,12 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
 	int u = 0;
 
 	while (messageClair[u] != '\0' && u < MAX - 1) {
-		messageChif[u] = (messageClair[u] - 'a' + cle) % 26 + 'a';
+		if (messageClair[u] == 0x20){
+			messageChif[u] = 0x20;
+		}
+		else {
+			messageChif[u] = (messageClair[u] - 'a' + cle) % 26 + 'a';
+		}
 		u++;
 	}
 	messageChif[u] = '\0';
@@ -27,7 +32,12 @@ void DechiffreCesarC(const char* const messageChif, char* const messageClair, co
 	int u = 0;
 
 	while (messageChif[u] != '\0' && u < MAX - 1) {
-		messageClair[u] = (messageChif[u] - 'a' - cle +26) % 26 + 'a';
+		if (messageChif[u] == 0x20) {
+			messageClair[u] = 0x20;
+		}
+		else {
+			messageClair[u] = (messageChif[u] - 'a' - cle + 26) % 26 + 'a';
+		}
 		u++;
 	}
 	messageClair[u] = '\0';
