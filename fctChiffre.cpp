@@ -1,13 +1,15 @@
 #include "fctChiffre.h"
 #include <cstring>  // Pour strlen
 #include<iostream>
+#include <string>
+
 using namespace std;
 
 void ChiffreCesarC(const char* const messageClair, char* const messageChif, const int cle)
 {
 	//	BOUCLE executer tant que la chaîne de caractère n'est pas fini
-	//		SCRUTER les lettres d'un chaîne de caractère
-	//		CONVERTIR la lettre scruté en nombre
+	//		SCRUTER les lettres d'un chaîne de caractère une à une
+	//		CONVERTIR la lettre scruté en nombre grâce au code ASCII 
 	//		APPLIQUER la clé a la chaîne de caractère
 	//		CONVERTIR les nouveaux nombres en caractère
 	//	RENVOYER la chaîne de caractère chiffré
@@ -64,14 +66,42 @@ void AnalyseFreqC(const char* const messageChif)
 string ChiffreCesarS(const string messageClair, const int cle)
 {
 	// Supplément
-	return string();
+	int u = 0;
+	string messageChif;
+
+	while (u < messageClair.length()) {
+		if (messageClair[u] == ' ') {
+			messageChif.push_back(' ');
+		}
+		else {
+			messageChif.push_back((messageClair[u] - 'a' + cle) % 26 + 'a') ;
+		}
+		u++;
+	}
+
+	return messageChif;
 
 }
 
 string DechiffreCesarS(const string messageChif, const int cle)
 {
 	// Supplément
-	return string();
+	// Supplément
+	int u = 0;
+	string messageDechif;
+
+	while (u < messageChif.length()) {
+		if (messageChif[u] == ' ') {
+			messageDechif.push_back(' ');
+		}
+		else {
+			messageDechif.push_back((messageChif[u] - 'a' - cle + 26) % 26 + 'a');
+		}
+		u++;
+	}
+
+	return messageDechif;
+
 }
 
 void ForceBruteS(const string message)
