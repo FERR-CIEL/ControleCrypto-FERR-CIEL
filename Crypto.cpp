@@ -20,75 +20,71 @@ int main()
 	char mesChifC[MAX];		// message chiffré (chaine de char)
 	int cle=0;				// Clé
 	size_t tailleMessage=0;	// taille d'un message en string
-	string chiffrchaine;	// variable pour demande chiffrage ou dechiffrage en chaine
-	string chiffreStringOuChaine;		// variable pour demande utilisation chaine ou string
-	string chiffrstring;
 	string mesClairS;
 	string mesChifS;
 	string mesDechifS;
+	char mdpChif7[MAX];			// mdp chiffré par algo type 7 (cisco)
+	char mdpClair7[MAX];			// mdp clair par algo type 7
+
+	char chix;
 
 	// Menu
 
-	cout << "Utiliser chaine de caractere ou string ? (reponse attendu : chaine / string) :";
-	cin >> chiffreStringOuChaine;
-	if (chiffreStringOuChaine == "chaine") {
+	cout << "1 - Chiffrer un message avec CHAR\n";
+	cout << "2 - Chiffrer un message avec STRING\n";
+	cout << "3 - Dechiffrer un message avec CHAR\n";
+	cout << "4 - Dechiffrer un message avec STRING\n";
+	cout << "5 - Dechiffrer un message avec FORCEBRUTE\n";
+	cout << "6 - Dechiffrer un message avec algo TYPE 7\n";
+	cout << "Que voulez-vous faire :";
+	cin >> chix;
 
-			cout << "Voulez-vous chiffrer ou dechiffrer un mot ? (reponse attendu : chiffrer / dechiffrer)  :";
-			cin >> chiffrchaine;
-
-			if (chiffrchaine == "chiffrer") {
-				cout << "Entrez la cle de chiffrement que vous voulez utiliser (entre 0 et 25):";
-				cin >> cle;
-				cout << "Entrez le mot que vous voulez chiffrer :";
-				cin >> mesClairC;
-				ChiffreCesarC(mesClairC, mesChifC, cle);
-				cout << mesChifC << endl;
-
-			}
-			else if (chiffrchaine == "dechiffrer") {
-				cout << "Entrez la cle de dechiffrement que vous voulez utiliser (entre 0 et 25):";
-				cin >> cle;
-				cout << "Entrez le mot que vous voulez dechiffrer :";
-				cin >> mesChifC;
-				DechiffreCesarC(mesChifC, mesClairC, cle);
-				cout << mesClairC << endl;
-			}
-			else {
-				cout << "Erreur, relancez le programme" << endl;
-			}
+	if (chix == '1') {
+		cout << "Entrez la cle (entre 0 et 25):";
+		cin >> cle;
+		cout << "Entrez le mot :";
+		cin >> mesClairC;
+		ChiffreCesarC(mesClairC, mesChifC, cle);
+		cout << mesChifC << endl;
 	}
-	else if (chiffreStringOuChaine == "string") {
-		cout << "Voulez-vous chiffrer ou dechiffrer un mot ? (reponse attendu : chiffrer / dechiffrer)  :" << endl;
-		cin >> chiffrstring;
+	else if (chix == '2') {
+		cout << "Entrez la cle (entre 0 et 25):";
+		cin >> cle;
+		cout << "Entrez le mot :";
+		cin.ignore();
+		getline(cin, mesClairS);
+		mesChifS = ChiffreCesarS(mesClairS, cle);
+		cout << mesChifS << endl;
 
-		if (chiffrstring == "chiffrer") {
-			cout << "Entrez la cle de chiffrement que vous voulez utiliser (entre 0 et 25):";
-			cin >> cle;
-			cout << "Entrez le mot que vous voulez chiffrer :";
-			cin.ignore();
-			getline(cin, mesClairS);
-			mesChifS = ChiffreCesarS(mesClairS, cle);
-			cout << mesChifS << endl;
+	}
+	else if (chix == '3') {
+		cout << "Entrez la cle (entre 0 et 25):";
+		cin >> cle;
+		cout << "Entrez le mot :";
+		cin >> mesChifC;
+		DechiffreCesarC(mesChifC, mesClairC, cle);
+		cout << mesClairC << endl;
+	}
+	else if (chix == '4') {
+		cout << "Entrez la cle (entre 0 et 25):";
+		cin >> cle;
+		cout << "Entrez le mot :";
+		cin >> mesClairS;
+		mesClairS = DechiffreCesarS(mesClairS, cle);
+		cout << mesClairS << endl;
+	}
+	else if (chix == '5') {
 
-		}
-
-		else if (chiffrstring == "dechiffrer") {
-			cout << "Entrez la cle de dechiffrement que vous voulez utiliser (entre 0 et 25):";
-			cin >> cle;
-			cout << "Entrez le mot que vous voulez dechiffrer :";
-			cin >> mesClairS;
-			mesClairS = DechiffreCesarS(mesClairS,cle);
-			cout << mesClairS << endl;
-		}
-		else {
-			cout << "Erreur, relancez le programme" << endl;
-		}
+	}
+	else if (chix == '6') {
+		cout << "Entrez le message chiffre:";
+		cin >> mdpChif7;
+		DechiffreCode7(mdpChif7,mdpClair7);
+		cout << mdpClair7 << endl;
 	}
 	else {
 		cout << "Erreur, relancez le programme" << endl;
 	}
-
-
 
 
 

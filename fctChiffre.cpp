@@ -107,6 +107,12 @@ string DechiffreCesarS(const string messageChif, const int cle)
 void ForceBruteS(const string message)
 {
 	// Supplément
+	int i;
+	for (i = 0; i < 26 ; i++ ) {
+		string force;
+		force = ChiffreCesarS(message, i);
+		cout << "Clé n°" << i << "mot décrypté:" << force ;
+	}
 
 }
 
@@ -136,7 +142,40 @@ void DechiffreVigenere(const char* const messageChif, char* const messageClair, 
 
 void DechiffreCode7(const char* const mdpChifH, char* const mdpClair)
 {
-	// A completer
+	// Déclaration et initialisation de la table du masque type 7  
+	char tabcCode7[] = { 0x64, 0x73, 0x66, 0x64, 0x3b, 0x6b, 0x66, 0x6f, 0x41, 0x2c,
+	0x2e, 0x69, 0x79, 0x65, 0x77, 0x72, 0x6b, 0x6c, 0x64, 0x4a, 0x4b, 0x44, 0x48, 0x53,
+	0x55, 0x42 };
+
+	// Déclaration des tableaux : mot de passe en caractère hexa, en octet, en clair 
+	char mdpOctet[MAX];
+
+
+	// Saisie du mot de passe chiffré  (gérée dans le programme principal)
+	// Extraction de la longueur du mot de passe 
+	int longeurMdp = strlen(mdpChifH) / 2 - 1;
+	// Extraction de la graine (seed) 
+	int seed = 10 * (mdpChifH[0] - '0') + (mdpChifH[1] - '0');
+	// Affichage du seed 
+	cout << "Seed : " << seed << endl;
+	// Conversion du mot de passe saisie (chaine de caractère) en une suite d’octet correspondant
+	ConvertirHexChar(mdpChifH, mdpOctet);
+			// Réaffichage du mot de passe chiffré à partir du tableau d’octet 
+			AfficherTabCharEnHexa(mdpOctet);
+			// POUR TOUS les éléments du tableau d’octets sauf le premier 
+			//  réaliser un XOR entre les octets de ce tableau et la table de code avec le  
+			//  décalage égale au seed  
+			for (int i = 1; i < longeurMdp + 1; i++) {
+				mdpClair[i - 1] = mdpOctet[i] ^ tabcCode7[seed];
+				seed++;
+				seed %= 25; // au cas ou le mot de passe depasse la limite du tableau (26 caractères)
+			}
+			mdpClair[longeurMdp] = '\0';
+			// Affichage du tableau résultat = mot de passe en clair 
+
+	
+
+	
 
 }
 
